@@ -19,7 +19,17 @@ jobs:
           g++ -std=c++17 main.cpp -o session_app
 
       - name: 1-тест — Құрылымдар массиві (part2_students.cpp)
-        run: ./students_list < input_part2.txt
+        run: |
+          echo "=== ЕНГІЗІЛГЕН ДЕРЕКТЕР (INPUT) ==="
+          cat input_part2.txt
+          echo ""
+          echo "=== БАҒДАРЛАМА НӘТИЖЕСІ (OUTPUT) ==="
+          ./students_list < input_part2.txt
 
       - name: 2-тест — Сессия нәтижелері және Үздік студент (main.cpp)
-        run: ./session_app < input_main.txt
+        run: |
+          echo "=== ЕНГІЗІЛГЕН ДЕРЕКТЕР (INPUT) ==="
+          cat input_main.txt
+          echo ""
+          echo "=== БАҒДАРЛАМА НӘТИЖЕСІ (OUTPUT) ==="
+          ./session_app < input_main.txt
