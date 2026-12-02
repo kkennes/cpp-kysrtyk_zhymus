@@ -2,7 +2,6 @@
 #include <string>
 #include <iomanip>
 using namespace std;
-
 struct Subject {
     string subjectName;
     int grade;
