@@ -1,0 +1,25 @@
+name: C++ Auto Compile & Test
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Кодты жүктеу (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Компиляция (G++ 17)
+        run: |
+          g++ -std=c++17 part2_students.cpp -o students_list
+          g++ -std=c++17 main.cpp -o session_app
+
+      - name: 1-тест — Құрылымдар массиві (part2_students.cpp)
+        run: ./students_list < input_part2.txt
+
+      - name: 2-тест — Сессия нәтижелері және Үздік студент (main.cpp)
+        run: ./session_app < input_main.txt
