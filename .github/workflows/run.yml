@@ -20,16 +20,46 @@ jobs:
 
       - name: 1-тест — Құрылымдар массиві (part2_students.cpp)
         run: |
-          echo "=== ЕНГІЗІЛГЕН ДЕРЕКТЕР (INPUT) ==="
-          cat input_part2.txt
-          echo ""
-          echo "=== БАҒДАРЛАМА НӘТИЖЕСІ (OUTPUT) ==="
-          ./students_list < input_part2.txt
+          python3 -c '
+          import pty, os, time, select
+          lines = open("input_part2.txt").read().splitlines()
+          pid, fd = pty.fork()
+          if pid == 0:
+              os.execv("./students_list", ["./students_list"])
+          idx = 0
+          while True:
+              r, _, _ = select.select([fd], [], [], 0.15)
+              if r:
+                  try:
+                      data = os.read(fd, 1024)
+                      if not data: break
+                      os.write(1, data)
+                  except OSError:
+                      break
+              elif idx < len(lines):
+                  os.write(fd, (lines[idx] + "\n").encode())
+                  idx += 1
+          '
 
       - name: 2-тест — Сессия нәтижелері және Үздік студент (main.cpp)
         run: |
-          echo "=== ЕНГІЗІЛГЕН ДЕРЕКТЕР (INPUT) ==="
-          cat input_main.txt
-          echo ""
-          echo "=== БАҒДАРЛАМА НӘТИЖЕСІ (OUTPUT) ==="
-          ./session_app < input_main.txt
+          python3 -c '
+          import pty, os, time, select
+          lines = open("input_main.txt").read().splitlines()
+          pid, fd = pty.fork()
+          if pid == 0:
+              os.execv("./session_app", ["./session_app"])
+          idx = 0
+          while True:
+              r, _, _ = select.select([fd], [], [], 0.15)
+              if r:
+                  try:
+                      data = os.read(fd, 1024)
+                      if not data: break
+                      os.write(1, data)
+                  except OSError:
+                      break
+              elif idx < len(lines):
+                  os.write(fd, (lines[idx] + "\n").encode())
+                  idx += 1
+          '
